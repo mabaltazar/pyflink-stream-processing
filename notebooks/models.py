@@ -24,3 +24,8 @@ def ride_serializer(ride):
     ride_dict = dataclasses.asdict(ride)
     ride_json=json.dumps(ride_dict).encode('utf-8')
     return ride_json
+
+def ride_deserializer(data):
+    json_str = data.decode('utf-8')
+    ride_dict = json.loads(json_str)
+    return Ride(**ride_dict)
